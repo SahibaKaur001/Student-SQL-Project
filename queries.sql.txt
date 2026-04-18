@@ -1,0 +1,63 @@
+create table students (
+student_ID integer primary key,
+name text,
+age integer, 
+grade varchar(20),
+Mathscore integer,
+Sciencescore integer,
+Englishscore integer
+);
+
+Show all student details.
+select * from students;
+
+INSERT INTO students VALUES
+(01, 'Aarav Sharma', 15, '10th', 85, 78, 88),
+(02, 'Diya Verma', 16, '10th', 72, 75, 70),
+(03, 'Rohan Mehta', 15, '10th', 90, 88, 92),
+(04, 'Sneha Kapoor', 16, '10th', 68, 74, 71),
+(05, 'Kabir Singh', 15, '10th', 60, 65, 58),
+(06, 'Ananya Gupta', 16, '10th', 88, 91, 89),
+(07, 'Arjun Patel', 15, '10th', 76, 80, 73),
+(08, 'Meera Iyer', 16, '10th', 92, 89, 94),
+(09, 'Rahul Das', 15, '10th', 55, 60, 57),
+(10, 'Priya Nair', 16, '10th', 70, 72, 68);
+
+Average score in each subject.
+SELECT 
+AVG(Mathscore) AS Avg_Math,
+AVG(Sciencescore) AS Avg_Science,
+AVG(Englishscore) AS Avg_English
+FROM students;
+
+Top performer (highest total score).
+SELECT name, 
+(Mathscore + Sciencescore + Englishscore) AS total
+FROM students
+ORDER BY total DESC
+LIMIT 1;
+
+Count students per grade.
+SELECT grade, COUNT(*) AS total_students
+FROM students
+GROUP BY grade;
+
+ALTER TABLE students ADD COLUMN gender TEXT;
+
+UPDATE students SET gender = 'Female' WHERE student_ID IN (02,04,06,08,10);
+UPDATE students SET gender = 'Male' WHERE student_ID IN (01,03,05,07,09);
+
+Avg score by gender.
+SELECT gender,
+AVG(Mathscore + Sciencescore + Englishscore) AS avg_total
+FROM students
+GROUP BY gender;
+
+Students with Math > 80.
+SELECT * FROM students
+WHERE Mathscore > 80;
+
+Update a student’s grade.
+UPDATE students
+SET grade = '11th'
+WHERE student_ID = 01;
